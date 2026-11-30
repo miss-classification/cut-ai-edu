@@ -408,3 +408,13 @@
 
 /* training-data emphasis on the offline diagram */
 .bg34-flow em.train{color:#062220;background:#cfe9e6}
+
+/* step 3: start the lesson */
+.bg34-map .bg34-go{margin-left:auto}
+.bg34-map .bg34-go a{border-color:#7ee7e180;background:#10262b;color:#e9fbfa;font-weight:650}
+.bg34-map .bg34-go span{background:var(--cyan);color:#062220}
+.bg34-start{margin:48px 0 18px;padding-top:44px;border-top:1px solid #222c34}
+.bg34-start h2{font-size:clamp(1.7rem,3.3vw,2.6rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}
+.bg34-start .bg34-lede{margin:0}
+@media (max-width:900px){.bg34-map .bg34-go{margin-left:0}}
+.bg34-map .bg34-go{margin-left:0}
