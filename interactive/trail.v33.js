@@ -27,15 +27,16 @@
     toggle.setAttribute('aria-expanded', 'false');
     note(message);
   }
-  function open() {
+  function open(initial = false) {
     if (navigator.onLine === false) { note(offline); return; }
     if (frame) return;
-    card.closest('#new-worlds')?.querySelectorAll('video').forEach(video => video.pause());
+    if (!initial) card.closest('#new-worlds')?.querySelectorAll('video').forEach(video => video.pause());
     frame = document.createElement('iframe');
     frame.title = 'Paint the Trail: gallery of weather comparisons';
     frame.setAttribute('allow', 'fullscreen');
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('loading', 'lazy');
     frame.src = external.href;
     panel.hidden = false;
     mount.append(frame);
@@ -55,13 +56,14 @@
   window.addEventListener('offline', () => close(offline));
   window.addEventListener('online', () => note(''));
   window.addEventListener('pagehide', () => close());
-  window.addEventListener('hashchange', () => {
-    if (frame && !['#paint-the-trail', '#new-worlds'].includes(location.hash)) close();
-  });
   document.getElementById('motionToggle')?.addEventListener('click', () => {
     if (frame && document.documentElement.classList.contains('motion-paused')) {
       close('Gallery closed. You can reopen it when you want to continue.');
     }
   });
+  // Open by default; presenters can add ?gallery=closed to the URL.
+  const openByDefault = new URLSearchParams(location.search).get('gallery') !== 'closed';
+  window.addEventListener('pageshow', event => { if (event.persisted && openByDefault) open(true); });
   if (navigator.onLine === false) note(offline);
+  else if (openByDefault) open(true);
 })();
