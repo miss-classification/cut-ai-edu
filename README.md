@@ -77,11 +77,9 @@ The full lesson is one page, [`interactive/index.html`](interactive/index.html).
 | 2 | **Compare two candidates** | Votes between two fog takes from the same drive, prompt, and settings, before seeing any score. |
 | 3 | **Expand the candidate pool** | Grows N from 1 to 8 and watches the selected take change. |
 | 4 | **Change the selector** | Adjusts rubric weights and a minimum street-fidelity gate. Intensity alone picks Take 07, a smoke-like plume; the balanced rubric picks Take 04; a gate of 97 rejects all eight. |
-| 5 | **Change the conditions** | Repeats the comparison for rain and snow, then explores the [Paint the Trail Gallery](https://paint-the-trail-gallery.pages.dev/), embedded and open by default. |
-| 6 | **Inspect the evidence** | Compares generated snow with a real winter recording of the same place. |
-| 7 | **Judge lab** | Reviews a clip, reveals a recorded VLM judgment, and compares the blind pass with the paired pass. See [How the judge works](#how-the-judge-works). |
-| 8 | **Check your understanding** | Answers 8 questions on sampling, gates, abstention, proxy optimization, and selector design. Answers are in [`docs/ANSWER_KEY.md`](docs/ANSWER_KEY.md). |
-| 9 | **Design a verifier** | Writes a selector for a new task: what counts as useful, what forces rejection, and how to test the judge itself. |
+| 5 | **Judge lab** | Builds a judge in three steps. **Criteria:** follows one road edge through each generated scene, including the embedded [Paint the Trail Gallery](https://paint-the-trail-gallery.pages.dev/). **Reference:** compares generated snow with real footage of the same place. **Automation:** reviews a clip, reveals a recorded VLM judgment, and compares the blind and paired passes. See [How the judge works](#how-the-judge-works). |
+| 6 | **Check your understanding** | Answers 8 questions on sampling, gates, abstention, proxy optimization, and selector design. Answers are in [`docs/ANSWER_KEY.md`](docs/ANSWER_KEY.md). |
+| 7 | **Design a verifier** | Writes a selector for a new task: what counts as useful, what forces rejection, and how to test the judge itself. |
 
 <table>
 <tr>
@@ -110,7 +108,7 @@ The full lesson is one page, [`interactive/index.html`](interactive/index.html).
 
 The fog exercise (parts 2 to 4) uses **fixed illustrative scores** based on visual inspection, so learners first see selection without a model. Each candidate shows its observation, scoring rationale, and weighted calculation.
 
-The judge lab (part 7) follows a **recorded review by Qwen3-VL-32B-Instruct** (greedy decoding, up to 700 output tokens). The judge reviews each clip twice:
+The judge lab (part 5) follows a **recorded review by Qwen3-VL-32B-Instruct** (greedy decoding, up to 700 output tokens). The judge reviews each clip twice:
 
 | | Blind pass | Paired pass |
 | --- | --- | --- |
