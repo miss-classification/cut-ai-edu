@@ -1,86 +1,66 @@
-# How Do You Test Weather You Cannot Schedule?
+# Start here
 
-**Authors:** Alicia Chua, Pawarit Laosunthara, and Eric Tang, Anyscale
+**How Do You Test Weather You Cannot Schedule? A Visual Lesson on Verifier-Guided Test-Time Scaling for Generative Video**
 
-## A visual lesson on verifier-guided test-time scaling for generative video
+Alicia Chua, Pawarit Laosunthara, and Eric Tang · Anyscale · NeurIPS 2026 Education Track
 
-This package teaches verifier-guided test-time scaling for generative video. Best-of-N selection is the simplest observable mechanism: a stochastic generator spends more compute by producing several candidates, but the final result improves only when a suitable selector can recognize what the application needs.
+This package is a self-contained browser lesson. It needs no account, network connection, GPU, model download, or package installation. The same lesson is online at [cut-ai-edu.pages.dev](https://cut-ai-edu.pages.dev/).
 
-The lesson uses controllable driving-video generation as a concrete case study. NVIDIA Cosmos Transfer 2.5 creates fog, rain, and snow variants from one recorded drive. A browser-based audition then lets learners inspect candidate variation, change an application rubric, and observe how the selected video changes. Ray is shown only in the optional production notes as the mechanism used to run independent samples concurrently.
+## 1. Open the lesson
 
-## Start the lesson
-
-Open `interactive/index.html` in a modern browser. If the browser restricts local video playback, serve the package directory with any static file server, for example:
+From the folder that contains this file:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/interactive/`.
+Then open **http://localhost:8000/interactive/** in a modern browser.
 
-No account, internet connection, GPU, model download, or Python environment is required for the core lesson.
+A local server is recommended because some browsers block video playback from `file://` pages. If Python is not available, opening `interactive/index.html` directly usually works.
 
-## Teaching routes
+| Page | Path | Use |
+| --- | --- | --- |
+| Full lesson | `interactive/index.html` | Learners, self-guided, 15–20 minutes |
+| Projector mode | `interactive/present.html` | Presenters, 5 minutes, arrow keys advance |
+| Teaching page | `interactive/teaching.html` | Instructors: routes, prompts, assessment, printable worksheet |
+| Evidence page | `interactive/evidence.html` | Recorded judge responses, failure cases, timings, and sources |
 
-### Five-minute conference demo
+The online Paint the Trail Gallery cannot load offline; the lesson shows 10 recorded comparisons in its place.
 
-1. Ask the opening question and show the controlled weather transformation.
-2. Invite a blind vote between two candidates.
-3. Expand the candidate budget from N=1 to N=4.
-4. Reveal the selected clip.
-5. Move the judge weights once to make the winner change.
-6. Close with: "Generation creates options. The judge turns options into a decision."
+## 2. Choose a teaching route
 
-### Fifteen-minute guided lesson
+| Route | Time | Outline |
+| --- | ---: | --- |
+| Demonstration | 5 min | Projector mode: blind vote, grow N, reveal the winner, move one weight, show the invented-hood case |
+| Self-guided | 15–20 min | The full lesson, including the judge lab and the 8-question check |
+| Classroom | 35–40 min | The full lesson plus the worksheet: learners write a rubric, add a hard gate, compare rankings, and design a verifier for another task |
 
-Use the opening episodes, blind vote, full N=1/2/4/8 audition, selector lab, production-judge explainer, and two-question knowledge check.
+Materials: [teaching guide](docs/TEACHING_GUIDE.md), [learner worksheet](docs/LEARNER_WORKSHEET.md), [answer key](docs/ANSWER_KEY.md), and printable PDFs in `pdf/`.
 
-### Thirty-to-forty-minute classroom activity
+## 3. What learners should leave with
 
-Use `docs/LEARNER_WORKSHEET.md` before revealing the provided scores. Learners define their own operational rubric, add at least one hard rejection gate, compare rankings, and transfer the design to another domain.
+1. **Explain** Best-of-N as generation, scoring, and selection.
+2. **Identify** what is fixed in a controlled comparison and why changing only the seed produces a meaningful candidate pool.
+3. **Apply** a weighted rubric and hard rejection gates to select a candidate or abstain.
+4. **Analyze** the tradeoff among larger N, diversity, compute cost, and selector workload.
+5. **Diagnose** proxy optimization when an incomplete criterion rewards an undesirable candidate.
+6. **Create** a selector for another task and assign evidence to humans, metrics, multimodal models, or hard gates.
 
-## What learners should leave with
-
-Learners should be able to:
-
-1. Explain Best-of-N as generation, scoring, and selection.
-2. Identify what is held fixed and what varies in a controlled candidate pool.
-3. Apply and critique a multi-criterion selector.
-4. Explain why increasing N adds compute but does not guarantee improvement.
-5. Distinguish human calibration, deterministic vision metrics, VLM review, and hard safety gates.
-6. Design a selector for a different generative task.
-
-## Important scope statement
-
-The interactive scores are fixed illustrative annotations created for teaching. They are not ground truth, benchmark measurements, a validated autonomous-driving evaluator, or a safety certification. No video-language model runs inside the lesson. `docs/RUBRIC_AND_SCORING.md` explains the score provenance and a stronger protocol for future classroom use.
-
-## Package map
-
-- `interactive/`: complete offline lesson, source code, and compressed video examples
-- `docs/TEACHING_GUIDE.md`: timing, facilitation prompts, misconceptions, and reuse guidance
-- `docs/LEARNER_WORKSHEET.md`: prediction, rubric design, scoring, sensitivity, and transfer activity
-- `docs/ANSWER_KEY.md`: suggested answers and discussion guidance
-- `docs/RUBRIC_AND_SCORING.md`: video-rating anchors, score provenance, and human-calibration protocol
-- `docs/REPRODUCIBILITY.md`: fixed generation settings, hardware record, and limitations
-- `docs/ACCESSIBILITY_AND_REUSE.md`: accessibility features and adaptation guidance
-- `docs/MEDIA_PROVENANCE.md`: file-by-file media origin, edits, and rights boundary
-- `data/rubric_scores.csv`: the values used by the interactive selector
-- `notebooks/selector_lab.ipynb`: a hardware-free lab on weight sensitivity and rating uncertainty
-- `source/scoring.py`: a small dependency-free implementation of weighted selection
-- `source/experiments/`: portable reference configurations, prompts, settings, and random seeds
-- `source/manifests/`: sanitized generation records
-- `generation/`: Ray and Cosmos execution wrapper, cluster experiment files, tests, and setup guidance
-- `references/REFERENCES.bib`: linked research papers and implementation references
-- `ORIGINALITY.md`: originality and scope statement
-- `THIRD_PARTY_NOTICES.md`: software, model, and media attribution
-
-## The central idea
+## 4. The central idea
 
 For source video `v`, condition `c`, generator `p`, and application rubric `r`:
 
 ```text
-y_1, ..., y_N ~ p(. | v, c)
-y* = argmax_i score_r(y_i; v, c)
+y_1, ..., y_N ~ p(. | v, c)          # generate N candidates; only the seed changes
+y* = argmax over eligible i of score_r(y_i; v, c)   # or keep none if no candidate passes the gates
 ```
 
-Increasing N expands the search. The selector determines whether that extra search produces a useful decision.
+Increasing N expands the search. The selector decides whether that extra search produces a useful result.
+
+## 5. Scope
+
+The fog scores are fixed illustrative annotations, not measurements. The judge lab shows recorded responses from Qwen3-VL-32B-Instruct; no model runs in the browser. This is a teaching resource, not an autonomous-driving benchmark or a safety certification.
+
+## Going further
+
+The [README](README.md) covers the judge in detail, the command-line selector and notebook, regenerating the videos on NVIDIA GPUs, and the full repository map. Licensing is described in [LICENSE_SCOPE.md](LICENSE_SCOPE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
