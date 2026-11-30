@@ -37,10 +37,11 @@
   }));
   if('IntersectionObserver' in window){
     const links=qa('.journey-nav a');
+    const ids=a=>(a.dataset.sections||a.getAttribute('href').slice(1)).split(' ');
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')===`#${entry.target.id}`;a.classList.toggle('current',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+      if(entry.isIntersecting){links.forEach(a=>{const on=ids(a).includes(entry.target.id);a.classList.toggle('current',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
     }),{rootMargin:'-18% 0px -58% 0px',threshold:0});
-    links.forEach(a=>{const target=q(a.getAttribute('href'));if(target)observer.observe(target);});
+    links.forEach(a=>ids(a).forEach(id=>{const target=document.getElementById(id);if(target)observer.observe(target);}));
   }
 })();
 
