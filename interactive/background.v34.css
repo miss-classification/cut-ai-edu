@@ -418,3 +418,11 @@
 .bg34-start .bg34-lede{margin:0}
 @media (max-width:900px){.bg34-map .bg34-go{margin-left:0}}
 .bg34-map .bg34-go{margin-left:0}
+
+/* take picker: the whole name row, circle included, selects the take (the button used to cover only the label) */
+.take-card .take-meta{position:relative}
+.take-card .take-meta button:after{content:"";position:absolute;inset:0;border-radius:0 0 12px 12px}
+.take-card .take-meta button:focus-visible{outline:none}
+.take-card .take-meta button:focus-visible:after{outline:2px solid var(--cyan);outline-offset:-3px}
+.take-card .pick-dot{pointer-events:none}
+.take-card:not(.locked-out) .take-meta:hover .pick-dot{border-color:var(--amber)}
