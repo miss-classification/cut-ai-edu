@@ -22,6 +22,54 @@ Correct answer: **The selector may rank candidates poorly.**
 
 A second valid reason is that the generator may not produce a useful candidate even in a larger pool. Best-of-N needs both candidate coverage and reliable selection.
 
+### Question 3
+
+**In this lesson, which model’s inference gets the extra compute?**
+
+Correct answer: **A pretrained video generator, making many candidate clips offline**
+
+Test-time scaling spends more inference budget on a model, and that model need not be the one you are building. Here a pretrained generator makes the candidates, and the verified clips later train or test the perception model.
+
+### Question 4
+
+**Suppose each take independently has a 30% chance of being usable. With N = 8, roughly how likely is it that at least one take is usable?**
+
+Correct answer: **About 94%**
+
+1 − 0.7⁸ ≈ 0.94. (0.3⁸, under 1%, is the chance that all 8 are usable.) Doubling to N = 16 raises this only to about 99.7% while doubling the GPU time, and it helps only if the verifier can actually find the usable take.
+
+### Question 5
+
+**One take has the highest weighted score but invents a car hood, so it fails the street-fidelity gate. The other 7 takes also fail that gate. What should the selector do?**
+
+Correct answer: **Keep none, then regenerate or change the settings**
+
+Gates are checked before ranking, so no score can buy back a broken scene. When nothing passes, abstaining is correct: keeping the best of a failed pool puts a known defect into the data.
+
+### Question 6
+
+**A rubric scores only how dense the fog is. You raise N from 4 to 8. What is most likely to happen to the winning take?**
+
+Correct answer: **It gets foggier, even if the street becomes harder to recognize**
+
+This is proxy optimization. A larger pool gives a narrow rubric more chances to find an extreme take that maximizes what is measured rather than what the application needs.
+
+### Question 7
+
+**Which check is best handled by a simple script rather than by a VLM or a person?**
+
+Correct answer: **Whether the output has the same frame count, resolution, and duration as the source**
+
+Measurable properties are cheap and reliable to check in code. Judgments about realism and plausible objects need a VLM, a person, or both, ideally calibrated against human labels.
+
+### Question 8
+
+**You are selecting generated night-time photos of road signs to train a sign classifier. Which selector is most defensible?**
+
+Correct answer: **Gate on correct, legible sign text, rank by how well the lighting matches night, and abstain if none pass**
+
+A good selector states what must never be wrong (gates), what makes one candidate better (ranking), and when to keep nothing (abstention).
+
 ## Worksheet guidance
 
 ### Part 1
