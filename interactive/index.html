@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="research.v27.css">
   <link rel="stylesheet" href="journey.v29.css">
   <link rel="stylesheet" href="curated.v29.css">
-<link rel="stylesheet" href="studio.v30.css"><link rel="stylesheet" href="quality.v31.css"><link rel="stylesheet" href="trail.v33.css"></head>
+<link rel="stylesheet" href="studio.v30.css"><link rel="stylesheet" href="quality.v31.css"><link rel="stylesheet" href="trail.v33.css"><link rel="stylesheet" href="background.v34.css"></head>
 <body>
   <a class="skip-link" href="#main">Skip to lesson</a>
   <header class="topbar journey-topbar">
@@ -27,15 +27,183 @@
     </div>
   </header>
 
-  <nav class="journey-nav" aria-label="Lesson chapters"><a href="#opening">Start with fog</a><a class="feature-gallery" href="#paint-the-trail">Paint the Trail Gallery</a><a href="#audition">Select a candidate</a><a href="#new-worlds">Change conditions</a><a href="#reference-check">Inspect evidence</a><a href="#judge">Judge lab</a><a href="#lessons-learned">Lessons learned</a><a href="#final-cut">The final cut</a></nav><dialog id="outputDialog" class="output-dialog" aria-labelledby="outputDialogTitle"><div><h2 id="outputDialogTitle">Generated fog</h2><button type="button" id="closeOutput">Close</button></div><video controls muted playsinline loop preload="none" aria-label="Enlarged generated weather candidate"></video></dialog><main id="main">
+  <nav class="journey-nav" aria-label="Lesson chapters"><a href="#background">Why this matters</a><a href="#start-fog">Start with fog</a><a class="feature-gallery" href="#paint-the-trail">Paint the Trail Gallery</a><a href="#audition">Select a candidate</a><a href="#new-worlds">Change conditions</a><a href="#reference-check">Inspect evidence</a><a href="#judge">Judge lab</a><a href="#lessons-learned">Lessons learned</a><a href="#final-cut">The final cut</a></nav><dialog id="outputDialog" class="output-dialog" aria-labelledby="outputDialogTitle"><div><h2 id="outputDialogTitle">Generated fog</h2><button type="button" id="closeOutput">Close</button></div><video controls muted playsinline loop preload="none" aria-label="Enlarged generated weather candidate"></video></dialog><main id="main">
     <section class="context-stage stage lean-context" id="opening" aria-labelledby="context-title">
       <div class="eyebrow"><span>NeurIPS 2026 · Education Track</span><span>Visual primer · no code required</span></div>
       <div class="lead-copy">
         <p class="kicker">Generative video · inference-time computation · evaluation</p>
         <h1 id="context-title">How Do You Test Weather<br><em>You Cannot Schedule?</em></h1>
-        <p class="cut-subtitle">A Visual Lesson on Verifier-Guided Test-Time Scaling for Generative Video</p><div class="journey-core-idea"><p><b>Test-time scaling</b> means spending more computation when a model is used to solve a task.</p><p><span class="sentence">Here, <b>Best-of-N</b> generates several fog clips from one drive.</span><span class="sentence">A verifier checks the candidates and helps decide which, if any, to keep.</span></p></div>
+        <p class="cut-subtitle">A Visual Lesson on Verifier-Guided Test-Time Scaling for Generative Video</p><div class="bg34-hook"><p>A self-driving car can go a very long time without meeting dense fog at dawn. When it finally does, its perception model must already know what fog looks like.</p><p>This lesson shows how a <b>generative video model</b> can restage a recorded drive in rare weather. It also shows why a careful <b>verifier</b> is needed to decide which generated takes to trust.</p></div>
       </div>
 
+      <div class="bg34" id="background" aria-label="Background: why rare conditions matter and how this lesson uses test-time scaling">
+
+        <div class="bg34-goals">
+          <div>
+            <p class="bg34-goals-h">BY THE END OF THIS LESSON, YOU CAN</p>
+            <ol>
+              <li>Explain test-time scaling, and why this lesson spends the extra compute offline on a generator rather than in the car.</li>
+              <li>Choose between generated takes and back the choice with visible evidence.</li>
+              <li>Apply a rubric with hard gates, and recognize when to keep none.</li>
+              <li>Recognize when a scoring rule rewards the wrong qualities, and design a better rule for a new task.</li>
+            </ol>
+            <p class="bg34-goals-meta">About 20–25 minutes for the core route · no code required</p>
+          </div>
+          <div>
+            <p class="bg34-goals-h">KEY TERMS <span>select one</span></p>
+            <div class="bg34-terms" role="tablist" aria-label="Key terms"></div>
+            <p class="bg34-term-def" role="tabpanel" aria-live="polite"></p>
+          </div>
+        </div>
+        <ol class="bg34-map" aria-label="Background in two steps">
+          <li><a href="#bg-tail"><span>1</span>The long tail</a></li>
+          <li><a href="#bg-offline"><span>2</span>Test-time scaling</a></li>
+          <li class="bg34-skip"><a href="#challenge">Skip to the fog vote ↓</a></li>
+        </ol>
+
+        <!-- 1 · THE LONG TAIL -->
+        <section class="bg34-part" id="bg-tail" aria-labelledby="bg-tail-title">
+          <p class="bg34-step">01 · THE LONG TAIL</p>
+          <h2 id="bg-tail-title">Ordinary miles are cheap. Rare miles are the ones that hurt.</h2>
+          <div class="bg34-copy">
+            <p>For many autonomous vehicle teams, most training data comes from ordinary driving, such as dry roads, daylight, and familiar traffic. The situations that cause failures are rare by definition: low sun straight into the lens, fog rolling over a hill, or a pedestrian crossing in an unexpected place.</p>
+            <p>Waiting for those moments is slow, and staging them on a public road is unsafe. A widely cited RAND study asked how many miles an autonomous fleet would need to drive to prove it is safer than human drivers. Its estimate: if you rely on test miles <b>by driving alone</b>, it could take hundreds of millions, and sometimes hundreds of billions, of miles.</p>
+            <p class="bg34-source">Kalra &amp; Paddock, <a href="https://www.rand.org/pubs/research_reports/RR1478.html" target="_blank" rel="noopener">Driving to Safety</a>, RAND, 2016.</p>
+          </div>
+
+
+          <figure class="bg34-fleet" aria-labelledby="fleetCap">
+            <div class="bg34-fleet-head">
+              <span class="bg34-fig-tag">FLEET LOG</span>
+              <p class="bg34-odo"><b id="fleetMiles">0</b> miles driven</p>
+            </div>
+            <div class="bg34-tape" aria-hidden="true"><div class="bg34-tape-track"></div></div>
+            <div class="bg34-tally" aria-live="off"></div>
+            <figcaption id="fleetCap"><b>More driving hours doesn’t necessarily change the mix.</b><br>Clear-day miles pile up, while fog and snow at dawn stay around 2% of the log, however far the fleet drives. <span>Illustrative mix of conditions, not real fleet statistics. Frames are one dashcam still, tinted with CSS.</span></figcaption>
+          </figure>
+
+          <h3 class="bg34-h3">Four ways to get data for the tail</h3>
+          <p class="bg34-lede">Select an option to compare the trade-offs. Real teams often use a combination.</p>
+          <div class="bg34-sources" role="tablist" aria-label="Ways to obtain rare-condition data">
+            <button type="button" role="tab" aria-selected="false" data-src="0">Drive and wait</button>
+            <button type="button" role="tab" aria-selected="false" data-src="1">Stage it on a test track</button>
+            <button type="button" role="tab" aria-selected="false" data-src="2">Overlay physics</button>
+            <button type="button" role="tab" aria-selected="true" data-src="3">Restage with a generative model <span class="bg34-tag">Emerging</span></button>
+          </div>
+          <div class="bg34-source-panel" aria-live="polite"></div>
+
+          <details class="bg34-primer">
+            <summary>New to video generative models? A one-minute primer</summary>
+            <div class="bg34-primer-body">
+              <ol>
+                <li><b>It learns from lots of video.</b> Training on huge amounts of footage teaches the model how scenes look and how they move over time.</li>
+                <li><b>It starts from noise.</b> To make a clip, a diffusion model begins with random noise and removes it step by step. A text prompt (“dense fog”) and, here, an edge map of the real drive steer each step.</li>
+                <li><b>The seed picks the starting noise.</b> Same prompt, same edges, different seed: a different clip. Each clip is called a <i>take</i>, as in filmmaking. That is what makes it possible to generate many takes and choose.</li>
+              </ol>
+              <div class="bg34-denoise" aria-hidden="true">
+                <div class="steps"><span style="--n:1"></span><span style="--n:.7"></span><span style="--n:.42"></span><span style="--n:.18"></span><span style="--n:0"></span></div>
+                <p><span>random noise</span><span>step by step</span><span>finished frame</span></p>
+              </div>
+            </div>
+
+            <div class="bg34-links">
+              <p class="bg34-links-h">FURTHER READING</p>
+              <ul class="bg34-links-list">
+                <li><a href="https://www.3blue1brown.com/lessons/diffusion-models/" target="_blank" rel="noopener"><small>WATCH · VISUAL EXPLAINER</small><b>But how do AI images and videos actually work?</b><em>Stephen Welch (Welch Labs), guest video on 3Blue1Brown, 2025</em></a></li>
+                <li><a href="https://lilianweng.github.io/posts/2024-04-12-diffusion-video/" target="_blank" rel="noopener"><small>READ · DEEPER DIVE</small><b>Diffusion Models for Video Generation</b><em>Lilian Weng, Lil’Log, 2024</em></a></li>
+                <li><a href="https://arxiv.org/abs/2511.00062" target="_blank" rel="noopener"><small>PAPER · THE MODEL IN THIS LESSON</small><b>World Simulation with Video Foundation Models for Physical AI (Cosmos-Predict2.5 and Cosmos-Transfer2.5)</b><em>NVIDIA, 2025</em></a></li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- 2 · TEST-TIME SCALING -->
+        <section class="bg34-part" id="bg-offline" aria-labelledby="bg-offline-title">
+          <p class="bg34-step">02 · TEST-TIME SCALING</p>
+          <h2 id="bg-offline-title">Spend more compute hours to generate <em>higher quality samples</em>.</h2>
+          <p class="bg34-lede"><b>Test-time scaling</b> means spending more compute hours on <b>inference</b>, when a <dfn class="bg34-tip" tabindex="0" data-tip="A model that someone has already trained on large amounts of data. You use it as it is, without training it yourself.">pretrained</dfn> model is used rather than trained. The pretrained model does not have to be the model you are building. Here, a pretrained video generator spends extra inference compute producing many candidate clips, and the best ones become data for a different model: the car’s perception system.</p>
+
+          <p class="bg34-lede">The best-known example of test-time scaling is a reasoning chatbot. It “thinks longer” before it answers, so it spends the extra compute while you wait. This lesson uses the same idea in a different place: the generation runs as a separate offline job, and the car’s perception model later runs at its normal speed.</p>
+          <div class="bg34-mode" role="radiogroup" aria-label="Compare online and offline test-time scaling">
+            <button type="button" role="radio" aria-checked="false" data-mode="online">Online: a chatbot thinks longer</button>
+            <button type="button" role="radio" aria-checked="true" data-mode="offline">Offline: a data factory (this lesson)</button>
+          </div>
+          <div class="bg34-pipe" data-mode="offline">
+            <div class="bg34-flow bg34-flow-online" aria-label="Online test-time scaling: one model">
+              <div class="node data"><small>INPUT</small><b>User asks a question</b></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="node model mL"><span class="badge">LLM</span><i class="net" aria-hidden="true"></i><b>Thinks longer or samples N answers</b><em class="spend">extra inference compute</em></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="node check"><small>CHECKER</small><b>Reward model, unit tests, or a vote</b></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="fork">
+                <div class="node out"><small>NOW</small><b>Return the best answer to the user</b></div>
+                <div class="node out tint-mL"><small>OR LATER</small><b>Post-train the <u>same</u> LLM on its checked answers</b></div>
+              </div>
+              <div class="loop" aria-hidden="true"><span>↺ The model that answers is the model that improves</span></div>
+              <p class="legend"><i class="dot mL"></i>One model throughout. Its weights stay fixed while it answers, and post-training updates those same weights later.</p>
+            </div>
+            <div class="bg34-flow bg34-flow-offline" aria-label="Offline test-time scaling for driving: three different models">
+              <div class="node data"><small>INPUT</small><b>Recorded clear drive + “fog” request</b></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="node model mA"><span class="badge">A</span><i class="net" aria-hidden="true"></i><small>SYNTHETIC DATA GENERATOR</small><b>Video model, e.g. Cosmos Transfer 2.5</b><em class="spend">makes N takes</em></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="node model mB"><span class="badge">B</span><i class="net" aria-hidden="true"></i><small>REASONING / CAPTIONING</small><b><dfn class="bg34-tip" tabindex="0" data-tip="Vision-language model: it reads images or video frames plus a text question, and answers in text, such as a score with a reason.">VLM</dfn> judge, e.g. Qwen3-VL</b><em class="spend">scores, gates, captions</em></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="node data store"><small>OUTPUT</small><b>Curated rare-weather clips + labels</b></div>
+              <i class="ar" aria-hidden="true"></i>
+              <div class="node model mC"><span class="badge">C</span><i class="net" aria-hidden="true"></i><small>PERCEPTION MODEL</small><b>Detects cars, lanes, and people</b><em class="ship">being built · ships in the car</em></div>
+              <div class="brace spendzone"><span>Pretrained models A and B spend the extra inference compute offline, as separate jobs spread across many GPUs. Neither ships in the car nor is in the live inference path.</span></div>
+              <div class="brace shipzone"><span>Single-shot inference on the road: one pass per camera frame, no Best-of-N takes.</span></div>
+              <p class="legend"><i class="dot mA"></i><i class="dot mB"></i><i class="dot mC"></i>Three different models. The models that spend the extra compute are not the model you are building.</p>
+            </div>
+          </div>
+          <figure class="bg34-factory" data-stage="0" aria-labelledby="factoryCap">
+            <div class="bg34-factory-head">
+              <span class="bg34-fig-tag">INSIDE THE DATA FACTORY</span>
+              <p class="bg34-factory-step" aria-live="polite">Start: one recorded drive and one request</p>
+              <div class="bg34-factory-ctl">
+                <button type="button" data-act="toggle" aria-pressed="false">Pause</button>
+                <button type="button" data-act="step">Step ▸</button>
+              </div>
+            </div>
+            <div class="bg34-factory-body">
+              <div class="bg34-fin">
+                <span class="take src"><i class="img"></i></span>
+                <small>Recorded clear drive</small>
+                <code>+ “dense fog”</code>
+              </div>
+              <ol class="bg34-rows" aria-label="Eight takes generated in parallel">
+                <li class="bg34-row" data-i="1"><i class="wire"></i><span class="gpu">GPU 1</span><span class="bar"><i></i></span><span class="take t1"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="2"><i class="wire"></i><span class="gpu">GPU 2</span><span class="bar"><i></i></span><span class="take t2"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="3"><i class="wire"></i><span class="gpu">GPU 3</span><span class="bar"><i></i></span><span class="take t3"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="4"><i class="wire"></i><span class="gpu">GPU 4</span><span class="bar"><i></i></span><span class="take t4"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="5"><i class="wire"></i><span class="gpu">GPU 5</span><span class="bar"><i></i></span><span class="take t5"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="6"><i class="wire"></i><span class="gpu">GPU 6</span><span class="bar"><i></i></span><span class="take t6"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="7"><i class="wire"></i><span class="gpu">GPU 7</span><span class="bar"><i></i></span><span class="take t7"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="bg34-row" data-i="8"><i class="wire"></i><span class="gpu">GPU 8</span><span class="bar"><i></i></span><span class="take t8"><i class="img"></i><i class="fog"></i><i class="noise"></i></span><b class="verdict"></b></li>
+                <li class="scan" aria-hidden="true"></li>
+              </ol>
+              <div class="bg34-fout">
+                <div class="bin"><small>DATASET</small><b class="kept">0</b><span>clips kept</span><div class="stack"></div></div>
+                <i class="arrow" aria-hidden="true">↓</i>
+                <div class="later"><small><i class="dot mC"></i>C · PERCEPTION MODEL</small><b>Trained and tested on the kept clips later</b></div>
+              </div>
+            </div>
+            <div class="bg34-meter2"><span><i class="dot mA"></i>Extra inference compute (model A)</span><i><b></b></i><em>0 × one take</em></div>
+            <figcaption id="factoryCap">More compute hours buy more takes. The verifier decides which takes are worth keeping. <span>Illustration only: tinted stills of one real frame, not model outputs or real verifier scores.</span></figcaption>
+          </figure>
+          <p class="bg34-aside">The online loop is how methods such as <a href="https://arxiv.org/abs/2203.14465" target="_blank" rel="noopener">STaR</a> (Zelikman et al., 2022) work: sample many solutions, keep the ones a checker accepts, and fine-tune the same model on them. In the driving case, the models that generate and judge the data are different from the model that learns from it.</p>
+          <div class="bg34-verifier">
+            <p class="bg34-but">BUT WAIT</p>
+            <h3 class="bg34-h3">More takes only help if a good verifier picks them</h3>
+            <p class="bg34-bridge">Test-time scaling usually needs a second ingredient. Spending more compute gives you more takes, but something still has to separate the good ones from the bad ones. In the data factory above, half the takes had defects, and without a check they would have gone straight into the dataset. <b>A weak verifier lets defects into the data, and the model learns them.</b></p>
+            <p class="bg34-bridge">The rest of the lesson asks you to be the verifier. You will walk through different ways to judge a take, from your own eye to weighted rubrics, hard gates, and VLM judges, and weigh what each one can miss.</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="bg34-recap-label" id="start-fog">THE LESSON IN ONE LINE</p>
 <div class="context-primer" aria-label="Problem, method, and implementation"><div><span>THE PROBLEM</span><b>Rare weather is hard to repeat</b><p>A test fleet cannot count on dense fog appearing on the road it needs to study.</p></div><i aria-hidden="true">→</i><div><span>EMERGING METHOD</span><b>Generate a controlled variation</b><p>A video model synthesizes a sequence of frames. Text describes the change, and visual inputs guide what stays in place.</p></div><i aria-hidden="true">→</i><div><span>EXAMPLE IMPLEMENTATION</span><b>NVIDIA Cosmos Transfer 2.5</b><p>The model takes a recorded drive, an edge guide, and a fog request. A different random seed can produce a different take.</p></div></div>      <p class="scope-note context-scope-note">Synthetic variants can probe a data pipeline. They do not certify vehicle safety.</p>
 
 <div class="journey-entry"><p><b>Your task:</b> choose a fog clip, test the rule behind that choice, and defend a decision on a new scene.</p><div class="v30-route"><a class="v30-cta" href="present.html">Present the 5-minute lesson</a><a href="#challenge">Go to the fog vote</a><a href="#teaching">Classroom routes</a></div><details><summary>Learning goals and prerequisites</summary><div><p><b>Learning goals:</b> explain why more sampling changes the pool, support a choice with visual evidence, and apply a rule that can reject every take.</p><p><b>Starting knowledge:</b> no code or prior VLM experience is required. The core route suits introductory university teaching; the research notes add model and systems detail.</p><p><b>Pace:</b> allow about 15–20 minutes for the core interactions, with optional time for research notes.</p><div class="journey-definitions" aria-label="Core concepts"><p><b>Inference</b><span>A trained model produces an output from its inputs.</span></p><p><b>Test-time scaling</b><span>Extra computation is spent at inference. Here, it buys more samples.</span></p><p><b>Verifier</b><span>A verifier evaluates a candidate against stated criteria.</span></p></div>
@@ -484,21 +652,51 @@ winner = select(takes, rubric)</code></pre>
     <section class="lesson-section check" id="check" aria-labelledby="check-title">
       <div class="section-heading">
         <div><p class="chapter">06 · CHECK THE CUT</p><h2 id="check-title">Check your understanding.</h2></div>
-        <p>2 questions. 30 seconds.</p>
+        <p>8 questions. About 3 minutes.</p>
       </div>
       <div class="quiz-grid">
-        <article class="quiz-card" data-question="1">
-          <p class="micro">QUESTION 1 / 2</p><h3>What changed across the 8 fog takes?</h3>
+        <article class="quiz-card" data-question="1" data-explain="Everything was fixed except the random seed.">
+          <p class="micro">QUESTION 1 / 8</p><h3>What changed across the 8 fog takes?</h3>
           <button type="button" data-correct="false">The prompt</button><button type="button" data-correct="true">The random seed</button><button type="button" data-correct="false">The model weights</button>
           <p class="quiz-feedback" aria-live="polite"></p>
         </article>
-        <article class="quiz-card" data-question="2">
-          <p class="micro">QUESTION 2 / 2</p><h3>Why might a larger N fail to improve the final output?</h3>
+        <article class="quiz-card" data-question="2" data-explain="More candidates only help when the selector can rank them reliably.">
+          <p class="micro">QUESTION 2 / 8</p><h3>Why might a larger N fail to improve the final output?</h3>
           <button type="button" data-correct="false">Sampling becomes deterministic</button><button type="button" data-correct="false">The GPU forgets early samples</button><button type="button" data-correct="true">The selector may rank candidates poorly</button>
           <p class="quiz-feedback" aria-live="polite"></p>
         </article>
+        <article class="quiz-card" data-question="3" data-explain="Test-time scaling spends more inference budget on a model, and that model need not be the one you are building. Here a pretrained generator makes the candidates, and the verified clips later train or test the perception model.">
+          <p class="micro">QUESTION 3 / 8</p><h3>In this lesson, which model’s inference gets the extra compute?</h3>
+          <button type="button" data-correct="false">The car’s perception model, each time it drives</button><button type="button" data-correct="true">A pretrained video generator, making many candidate clips offline</button><button type="button" data-correct="false">The verifier, retrained after every clip</button>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </article>
+        <article class="quiz-card" data-question="4" data-explain="1 − 0.7⁸ ≈ 0.94. (0.3⁸, under 1%, is the chance that all 8 are usable.) Doubling to N = 16 raises this only to about 99.7% while doubling the GPU time, and it helps only if the verifier can actually find the usable take.">
+          <p class="micro">QUESTION 4 / 8</p><h3>Suppose each take independently has a 30% chance of being usable. With N = 8, roughly how likely is it that at least one take is usable?</h3>
+          <button type="button" data-correct="false">About 30%</button><button type="button" data-correct="true">About 94%</button><button type="button" data-correct="false">Less than 1%</button>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </article>
+        <article class="quiz-card" data-question="5" data-explain="Gates are checked before ranking, so no score can buy back a broken scene. When nothing passes, abstaining is correct: keeping the best of a failed pool puts a known defect into the data.">
+          <p class="micro">QUESTION 5 / 8</p><h3>One take has the highest weighted score but invents a car hood, so it fails the street-fidelity gate. The other 7 takes also fail that gate. What should the selector do?</h3>
+          <button type="button" data-correct="false">Keep the top-scoring take, because its score is highest</button><button type="button" data-correct="false">Keep the take that misses the gate by the smallest margin</button><button type="button" data-correct="true">Keep none, then regenerate or change the settings</button>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </article>
+        <article class="quiz-card" data-question="6" data-explain="This is proxy optimization. A larger pool gives a narrow rubric more chances to find an extreme take that maximizes what is measured rather than what the application needs.">
+          <p class="micro">QUESTION 6 / 8</p><h3>A rubric scores only how dense the fog is. You raise N from 4 to 8. What is most likely to happen to the winning take?</h3>
+          <button type="button" data-correct="true">It gets foggier, even if the street becomes harder to recognize</button><button type="button" data-correct="false">It becomes more faithful to the original street</button><button type="button" data-correct="false">The selector starts abstaining more often</button>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </article>
+        <article class="quiz-card" data-question="7" data-explain="Measurable properties are cheap and reliable to check in code. Judgments about realism and plausible objects need a VLM, a person, or both, ideally calibrated against human labels.">
+          <p class="micro">QUESTION 7 / 8</p><h3>Which check is best handled by a simple script rather than by a VLM or a person?</h3>
+          <button type="button" data-correct="false">Whether the fog looks believable</button><button type="button" data-correct="true">Whether the output has the same frame count, resolution, and duration as the source</button><button type="button" data-correct="false">Whether a pedestrian’s shape stays plausible while walking</button>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </article>
+        <article class="quiz-card" data-question="8" data-explain="A good selector states what must never be wrong (gates), what makes one candidate better (ranking), and when to keep nothing (abstention).">
+          <p class="micro">QUESTION 8 / 8</p><h3>You are selecting generated night-time photos of road signs to train a sign classifier. Which selector is most defensible?</h3>
+          <button type="button" data-correct="false">Keep the most dramatic-looking image</button><button type="button" data-correct="false">Keep every image, because more data is always better</button><button type="button" data-correct="true">Gate on correct, legible sign text, rank by how well the lighting matches night, and abstain if none pass</button>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </article>
       </div>
-      <div class="completion" id="completion"><span>0 / 2</span><p>Complete the knowledge check.</p></div>
+      <div class="completion" id="completion"><span>0 / 8</span><p>Complete the knowledge check.</p></div>
     </section>
 
 <section class="journey-integrated-teaching" id="teaching" aria-labelledby="teaching-title"><p class="chapter">TEACHING &amp; REUSE</p><h2 id="teaching-title">Teach the lesson</h2><p>Choose a session length, then use the transfer activity to assess how learners apply the method.</p><details class="no-print"><summary>5-minute demonstration</summary><div class="cut-details-body"><p><a href="present.html">Open the projector presentation</a></p><ol class="route-list"><li><b>0:00–0:40:</b> Show how the source drive becomes a fog candidate. Introduce test-time scaling.</li><li><b>0:40–1:20:</b> Vote on 2 takes. Ask for one visual reason.</li><li><b>1:20–2:10:</b> Increase the pool to 8. Switch the rubric, then apply a street-fidelity gate of 97.</li><li><b>2:10–3:15:</b> Play the 15-second VLM walkthrough. Compare a human judgment with the recorded model response.</li><li><b>3:15–5:00:</b> Choose a final scene, reveal the edit, and name a reason to keep or reject it.</li></ol></div></details>
@@ -535,6 +733,7 @@ winner = select(takes, rubric)</code></pre>
   <script src="curated-data.v29.js"></script>
   <script src="curated.v29.js"></script>
   <script src="fog-annotations.v29.js"></script>
-  <script src="journey.v31.js"></script>
+  <script src="background.v34.js"></script>
+<script src="journey.v31.js"></script>
 <script src="field-data.v31.js"></script><script src="field.v31.js"></script><script src="studio.v31.js"></script><script src="trail.v33.js"></script></body>
 </html>
