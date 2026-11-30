@@ -33,7 +33,7 @@
       <div class="lead-copy">
         <p class="kicker">Generative video · inference-time computation · evaluation</p>
         <h1 id="context-title">How Do You Test Weather<br><em>You Cannot Schedule?</em></h1>
-        <p class="cut-subtitle">A Visual Lesson on Verifier-Guided Test-Time Scaling for Generative Video</p><div class="bg34-hook"><p>A self-driving car can go a very long time without meeting dense fog at dawn. When it finally does, its perception model must already know what fog looks like.</p><p>This lesson shows how a <b>generative video model</b> can restage a recorded drive in rare weather. It also shows why a careful <b>verifier</b> is needed to decide which generated takes to trust.</p></div>
+        <p class="cut-subtitle">A Visual Lesson on Verifier-Guided Test-Time Scaling for Generative Video</p><div class="bg34-hook"><p>A self-driving car can go a very long time without meeting dense fog at dawn. When it finally does, its driving model must already know what fog looks like.</p><p>This lesson shows how a <b>generative video model</b> can restage a recorded drive in rare weather. It also shows why a careful <b>verifier</b> is needed to decide which generated takes to trust.</p></div>
       </div>
 
       <div class="bg34" id="background" aria-label="Background: why rare conditions matter and how this lesson uses test-time scaling">
@@ -121,9 +121,9 @@
         <section class="bg34-part" id="bg-offline" aria-labelledby="bg-offline-title">
           <p class="bg34-step">02 · TEST-TIME SCALING</p>
           <h2 id="bg-offline-title">Spend more compute hours to generate <em>higher quality samples</em>.</h2>
-          <p class="bg34-lede"><b>Test-time scaling</b> means spending more compute hours on <b>inference</b>, when a <dfn class="bg34-tip" tabindex="0" data-tip="A model that someone has already trained on large amounts of data. You use it as it is, without training it yourself.">pretrained</dfn> model is used rather than trained. The pretrained model does not have to be the model you are building. Here, a pretrained video generator spends extra inference compute producing many candidate clips, and the best ones become data for a different model: the car’s perception system.</p>
+          <p class="bg34-lede"><b>Test-time scaling</b> means spending more compute hours on <b>inference</b>, when a <dfn class="bg34-tip" tabindex="0" data-tip="A model that someone has already trained on large amounts of data. You use it as it is, without training it yourself.">pretrained</dfn> model is used rather than trained. The pretrained model does not have to be the model you are building. Here, a pretrained video generator spends extra inference compute producing many candidate clips, and the best ones become training data for a different model: the car’s driving model.</p>
 
-          <p class="bg34-lede">The best-known example of test-time scaling is a reasoning chatbot. It “thinks longer” before it answers, so it spends the extra compute while you wait. This lesson uses the same idea in a different place: the generation runs as a separate offline job, and the car’s perception model later runs at its normal speed.</p>
+          <p class="bg34-lede">The best-known example of test-time scaling is a reasoning chatbot. It “thinks longer” before it answers, so it spends the extra compute while you wait. This lesson uses the same idea in a different place: the generation runs as a separate offline job, and the car’s driving model later runs at its normal speed.</p>
           <div class="bg34-mode" role="radiogroup" aria-label="Compare online and offline test-time scaling">
             <button type="button" role="radio" aria-checked="false" data-mode="online">Online: a chatbot thinks longer</button>
             <button type="button" role="radio" aria-checked="true" data-mode="offline">Offline: a data factory (this lesson)</button>
@@ -150,9 +150,9 @@
               <i class="ar" aria-hidden="true"></i>
               <div class="node model mB"><span class="badge">B</span><i class="net" aria-hidden="true"></i><small>REASONING / CAPTIONING</small><b><dfn class="bg34-tip" tabindex="0" data-tip="Vision-language model: it reads images or video frames plus a text question, and answers in text, such as a score with a reason.">VLM</dfn> judge, e.g. Qwen3-VL</b><em class="spend">scores, gates, captions</em></div>
               <i class="ar" aria-hidden="true"></i>
-              <div class="node data store"><small>OUTPUT</small><b>Curated rare-weather clips + labels</b></div>
+              <div class="node data store"><small>OUTPUT · TRAINING DATA</small><b>Curated rare-weather clips + labels</b><em class="train">used to train model C</em></div>
               <i class="ar" aria-hidden="true"></i>
-              <div class="node model mC"><span class="badge">C</span><i class="net" aria-hidden="true"></i><small>PERCEPTION MODEL</small><b>Detects cars, lanes, and people</b><em class="ship">being built · ships in the car</em></div>
+              <div class="node model mC"><span class="badge">C</span><i class="net" aria-hidden="true"></i><small>DRIVING MODEL</small><b>Sees the road and decides how to drive</b><em class="ship">being built · ships in the car</em></div>
               <div class="brace spendzone"><span>Pretrained models A and B spend the extra inference compute offline, as separate jobs spread across many GPUs. Neither ships in the car nor is in the live inference path.</span></div>
               <div class="brace shipzone"><span>Single-shot inference on the road: one pass per camera frame, no Best-of-N takes.</span></div>
               <p class="legend"><i class="dot mA"></i><i class="dot mB"></i><i class="dot mC"></i>Three different models. The models that spend the extra compute are not the model you are building.</p>
@@ -185,9 +185,9 @@
                 <li class="scan" aria-hidden="true"></li>
               </ol>
               <div class="bg34-fout">
-                <div class="bin"><small>DATASET</small><b class="kept">0</b><span>clips kept</span><div class="stack"></div></div>
+                <div class="bin"><small>TRAINING DATA</small><b class="kept">0</b><span>clips kept</span><div class="stack"></div></div>
                 <i class="arrow" aria-hidden="true">↓</i>
-                <div class="later"><small><i class="dot mC"></i>C · PERCEPTION MODEL</small><b>Trained and tested on the kept clips later</b></div>
+                <div class="later"><small><i class="dot mC"></i>C · DRIVING MODEL</small><b>Trained and tested on the kept clips later</b></div>
               </div>
             </div>
             <div class="bg34-meter2"><span><i class="dot mA"></i>Extra inference compute (model A)</span><i><b></b></i><em>0 × one take</em></div>
@@ -665,9 +665,9 @@ winner = select(takes, rubric)</code></pre>
           <button type="button" data-correct="false">Sampling becomes deterministic</button><button type="button" data-correct="false">The GPU forgets early samples</button><button type="button" data-correct="true">The selector may rank candidates poorly</button>
           <p class="quiz-feedback" aria-live="polite"></p>
         </article>
-        <article class="quiz-card" data-question="3" data-explain="Test-time scaling spends more inference budget on a model, and that model need not be the one you are building. Here a pretrained generator makes the candidates, and the verified clips later train or test the perception model.">
+        <article class="quiz-card" data-question="3" data-explain="Test-time scaling spends more inference budget on a model, and that model need not be the one you are building. Here a pretrained generator makes the candidates, and the verified clips later train or test the driving model.">
           <p class="micro">QUESTION 3 / 8</p><h3>In this lesson, which model’s inference gets the extra compute?</h3>
-          <button type="button" data-correct="false">The car’s perception model, each time it drives</button><button type="button" data-correct="true">A pretrained video generator, making many candidate clips offline</button><button type="button" data-correct="false">The verifier, retrained after every clip</button>
+          <button type="button" data-correct="false">The car’s driving model, each time it drives</button><button type="button" data-correct="true">A pretrained video generator, making many candidate clips offline</button><button type="button" data-correct="false">The verifier, retrained after every clip</button>
           <p class="quiz-feedback" aria-live="polite"></p>
         </article>
         <article class="quiz-card" data-question="4" data-explain="1 − 0.7⁸ ≈ 0.94. (0.3⁸, under 1%, is the chance that all 8 are usable.) Doubling to N = 16 raises this only to about 99.7% while doubling the GPU time, and it helps only if the verifier can actually find the usable take.">

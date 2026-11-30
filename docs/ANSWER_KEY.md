@@ -28,7 +28,7 @@ A second valid reason is that the generator may not produce a useful candidate e
 
 Correct answer: **A pretrained video generator, making many candidate clips offline**
 
-Test-time scaling spends more inference budget on a model, and that model need not be the one you are building. Here a pretrained generator makes the candidates, and the verified clips later train or test the perception model.
+Test-time scaling spends more inference budget on a model, and that model need not be the one you are building. Here a pretrained generator makes the candidates, and the verified clips later train or test the driving model.
 
 ### Question 4
 

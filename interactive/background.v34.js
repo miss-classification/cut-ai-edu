@@ -189,7 +189,7 @@
       ['2 · Spend compute: each copy of generator A makes its own take in parallel', 2000],
       ['3 · Eight takes appear. Same drive, same prompt, different results', 1700],
       ['4 · Verify: judge B checks each take against gates before anything is kept', 2600],
-      ['5 · Keep the good takes. Later they train perception model C', 3600],
+      ['5 · Keep the good takes. Later they train driving model C', 3600],
     ];
     const label = fac.querySelector('.bg34-factory-step');
     const kept = fac.querySelector('.kept');
