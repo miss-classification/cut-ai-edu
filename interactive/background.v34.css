@@ -405,3 +405,6 @@
 @media (prefers-reduced-motion:reduce){.sv-gen .promptbox span:first-child{opacity:1}}
 .sv-gen{grid-template-columns:1.1fr 16px 1fr}
 .sv-gen .promptbox p{font:500 .66rem/1.45 ui-monospace,monospace;min-height:6.1em}
+
+/* training-data emphasis on the offline diagram */
+.bg34-flow em.train{color:#062220;background:#cfe9e6}
