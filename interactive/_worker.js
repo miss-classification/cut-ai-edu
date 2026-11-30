@@ -12,14 +12,25 @@ function withHeaders(res, path) {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
+// Static site: look assets up by path only (query strings such as ?gallery=closed are for the page script),
+// and serve /page.html from the same file as /page.
+async function asset(env, request, url) {
+  let path = url.pathname;
+  if (path.endsWith("/index.html")) path = path.slice(0, -10);
+  else if (path.endsWith(".html")) path = path.slice(0, -5);
+  const res = await env.ASSETS.fetch(new Request(url.origin + path, { method: request.method, headers: request.headers }));
+  return { res, path };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const range = request.headers.get("range");
     if (!range || request.method !== "GET" || !url.pathname.endsWith(".mp4")) {
-      return withHeaders(await env.ASSETS.fetch(request), url.pathname);
+      const { res, path } = await asset(env, request, url);
+      return withHeaders(res, path);
     }
-    const res = await env.ASSETS.fetch(new Request(request.url, { method: "GET" }));
+    const res = await env.ASSETS.fetch(new Request(url.origin + url.pathname, { method: "GET" }));
     if (res.status !== 200) return withHeaders(res, url.pathname);
     const buf = await res.arrayBuffer();
     const size = buf.byteLength;

@@ -21,7 +21,7 @@ The first 5 stops take about 3 minutes with a small group. Leave the rest of a 5
 
 ## Paint the Trail
 
-In the full lesson, select **Paint the Trail Gallery** in the chapter navigation. The gallery opens the Change conditions section. Paint the Trail is embedded inline and open by default when the browser is online; **Close gallery** hides it. Add `?gallery=closed` to the lesson URL to start with it closed, for example when presenting. **Open in new tab** opens the Pages gallery directly. To point a visitor straight to this activity on the deployed lesson, append `#paint-the-trail` to the lesson URL. Projector stop 6 offers a new-tab link after the audience vote.
+In the full lesson, select **Paint the Trail Gallery** in the chapter navigation. The gallery opens the Change conditions section. Paint the Trail is embedded inline and open by default when the browser is online; **Close gallery** hides it. Add `?gallery=closed` to the lesson URL to start with it closed, for example when presenting. To point a visitor straight to this activity on the deployed lesson, append `#paint-the-trail` to the lesson URL. Projector stop 6 offers a new-tab link after the audience vote.
 
 The online gallery loads only on request. Closing it removes the frame. If it stays blank, use the new-tab link; without internet, choose **Explore 10 recorded comparisons offline**. The ZIP includes the local comparisons, not a mirror of the online gallery.
 
