@@ -27,7 +27,7 @@
   const TERMS = [
     ['Inference', 'Using a trained model to produce an output from new inputs. “Test time” means the same thing.'],
     ['Test-time scaling', 'Spending more compute during inference, for example by generating more candidates or reasoning longer, instead of training a bigger model.'],
-    ['Pretrained model', 'A model that someone has already trained on large amounts of data. You use it as it is.'],
+    ['Pretrained model', 'A model someone else has already trained, at great cost, to have general skills like understanding images or generating video. You put it to work on your task by giving it inputs and prompts, without necessarily training or fine-tuning it yourself.'],
     ['Seed', 'A number that fixes the random starting noise. Change the seed and the model produces a different output.'],
     ['Take', 'One generated clip. As in filmmaking, you shoot several takes and keep the best.'],
     ['Best-of-N', 'Generate N candidates, score them, and keep the highest-ranked one that passes every check.'],
