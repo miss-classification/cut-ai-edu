@@ -69,18 +69,19 @@ Learners see how the candidate budget, the rubric weights, and the gate threshol
 
 ## Walk through the lesson
 
-The full lesson is one page, [`interactive/index.html`](interactive/index.html). The chapter bar at the top jumps to each part.
+The full lesson is one page, [`interactive/index.html`](interactive/index.html). The chapter bar at the top jumps to parts 1, 2, 3, 5, 6, and 9.
 
 | # | Part | What the learner does |
 | ---: | --- | --- |
 | 1 | **Why this matters** | Sees why rare conditions are scarce in fleet data, compares four ways to get such data, and learns what test-time scaling is and where its extra compute is spent. |
-| 2 | **Compare two candidates** | Votes between two fog takes from the same drive, prompt, and settings, before seeing any score. |
-| 3 | **Expand the candidate pool** | Grows N from 1 to 8 and watches the selected take change. |
-| 4 | **Change the selector** | Adjusts rubric weights and a minimum street-fidelity gate. Intensity alone picks Take 07, a smoke-like plume; the balanced rubric picks Take 04; a gate of 97 rejects all eight. |
-| 5 | **Repeat for rain and snow** | Runs the same comparison with the same 4 seeds under rain and snow prompts. |
-| 6 | **Judge lab** | Builds a judge in three steps. **Criteria:** follows one road edge through each generated scene, including the embedded [Paint the Trail Gallery](https://paint-the-trail-gallery.pages.dev/). **Reference:** compares generated snow with real footage of the same place. **Automation:** reviews a clip, reveals a recorded VLM judgment, and compares the blind and paired passes. See [How the judge works](#how-the-judge-works). |
+| 2 | **Start with fog** | Votes between two fog takes from the same drive, prompt, and settings, before seeing any score. |
+| 3 | **Select a candidate** | Grows N from 1 to 8 and watches the selected take change. Then adjusts rubric weights and a minimum street-fidelity gate: intensity alone picks Take 07, a smoke-like plume; the balanced rubric picks Take 04; a gate of 97 rejects all eight. |
+| 4 | **Repeat for rain and snow** | Runs the same comparison with the same 4 seeds under rain and snow prompts. |
+| 5 | **Judge lab** | Builds a judge in three steps. **Criteria:** follows one road edge through each generated scene, starting with the embedded [Paint the Trail Gallery](https://paint-the-trail-gallery.pages.dev/). **Reference:** compares generated snow with real footage of the same place. **Automation:** reviews a clip, reveals a recorded VLM judgment, and compares the blind and paired passes. See [How the judge works](#how-the-judge-works). |
+| 6 | **Lessons learned** | Reviews what the recorded cases showed, each with what was observed and the next test to run. |
 | 7 | **Check your understanding** | Answers 8 questions on sampling, gates, abstention, proxy optimization, and selector design. Answers are in [`docs/ANSWER_KEY.md`](docs/ANSWER_KEY.md). |
 | 8 | **Design a verifier** | Writes a selector for a new task: what counts as useful, what forces rejection, and how to test the judge itself. |
+| 9 | **The final cut** | Picks a scene, reveals the edit, and decides whether to keep it, reject it, or ask for more evidence. |
 
 <table>
 <tr>
@@ -107,9 +108,9 @@ The full lesson is one page, [`interactive/index.html`](interactive/index.html).
 
 ## How the judge works
 
-The fog exercise (parts 2 to 4) uses **fixed illustrative scores** based on visual inspection, so learners first see selection without a model. Each candidate shows its observation, scoring rationale, and weighted calculation.
+The fog exercise (parts 2 and 3) uses **fixed illustrative scores** based on visual inspection, so learners first see selection without a model. Each candidate shows its observation, scoring rationale, and weighted calculation.
 
-The judge lab (part 6) follows a **recorded review by Qwen3-VL-32B-Instruct** (greedy decoding, up to 700 output tokens). The judge reviews each clip twice:
+The judge lab (part 5) follows a **recorded review by Qwen3-VL-32B-Instruct** (greedy decoding, up to 700 output tokens). The judge reviews each clip twice:
 
 | | Blind pass | Paired pass |
 | --- | --- | --- |
