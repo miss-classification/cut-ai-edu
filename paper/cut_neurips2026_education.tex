@@ -61,7 +61,7 @@ A larger pool offers more opportunities for a useful result and more chances to 
 
 \section{Level and prerequisite knowledge}
 
-The core route is designed for first-time NeurIPS attendees and first-year university students. Learners first compare two clips by eye. The opening introduces conditioning and random seeds before asking them to interpret a weighted average or choose the highest score. The advanced route examines verifier design and its limits. The browser exercises require no code, diffusion equations, or GPU.
+The core route is designed for first-time NeurIPS attendees and first-year university students. A short background chapter introduces rare conditions, test-time scaling, prompts, edge guides, and seeds. Learners then compare two clips by eye before reading any score. The advanced route examines verifier design and its limits. The browser exercises require no code, diffusion equations, or GPU.
 
 \section{Learning objectives and outcomes}
 
@@ -76,15 +76,15 @@ The core route is designed for first-time NeurIPS attendees and first-year unive
 
 \section{Teaching materials and learning journey}
 
-CUT! Best-of-N Studio opens with a recorded street, an edge guide, and a generated fog clip. Learners inspect the haze and lane markings, then vote between two candidates before seeing their scores. The browser includes a five-minute demonstration, a self-guided route, and a longer classroom route with facilitation prompts and a printable worksheet.
+CUT! Best-of-N Studio opens with the background chapter, then shows a recorded street, its edge guide, and a generated fog clip. Learners inspect the haze and lane markings and vote between two candidates before seeing their scores. The browser includes a five-minute demonstration, a self-guided route, and a longer classroom route with facilitation prompts and a printable worksheet.
 
 The pools are nested: $N=4$ contains the first four takes; $N=8$ keeps those four and adds four more. The source, prompt, model, guidance, control weight, frame count, and inference steps stay fixed. Learners inspect a candidate alongside its visual observation, score rationale, and weighted calculation. The observations support discussion; they do not uniquely determine a numerical rating.
 
 At $N=8$, intensity alone favors Take 07, with its smoke-like plume. The balanced rubric favors Take 04. Setting the minimum street fidelity to 97 excludes all eight. The worksheet asks learners to explain that abstention, then design a selector for another task.
 
-The original package includes 16 fog, rain, and snow variants, source and edge videos, generation settings and seeds, a scoring script, a notebook, and educator materials. Ray distributes the offline generation work. The revised site adds recorded field comparisons and an optional online gallery. The core activities run offline from the extracted package. Lesson: \href{https://cut-ai-edu.pages.dev/}{\texttt{cut-ai-edu.pages.dev}}; materials: \href{https://github.com/miss-classification/cut-ai-edu}{\texttt{github.com/miss-classification/cut-ai-edu}}.
-
 \paragraph{How the judge works.} The fog exercise uses illustrative annotations; the judge lab follows a recorded two-pass review by Qwen3-VL-32B-Instruct. A \emph{blind pass} sees only the generated clip; a \emph{paired pass} also sees the source and the requested condition. For a night-rain request rendered in daylight, the blind pass rated overall quality 5/5, but the paired pass rated the condition 2/5. The paired pass noted an invented hood yet rated structure 5/5, as it did in all 735 paired reviews of the showcase run. Learners compare the passes and add gates where a rating does not discriminate. Estimating verifier error requires independent labels.
+
+\paragraph{Materials.} The package includes 16 fog, rain, and snow candidates, source and edge videos, settings and seeds, field comparisons, an 8-question check, a scoring script, a notebook, educator materials, and the Ray generation code. All but the optional online gallery runs offline. Lesson: \href{https://cut-ai-edu.pages.dev/}{\texttt{cut-ai-edu.pages.dev}}; materials: \href{https://github.com/miss-classification/cut-ai-edu}{\texttt{github.com/miss-classification/cut-ai-edu}}.
 
 \paragraph{Originality, accessibility, and reuse.} This is an original teaching treatment, not a new algorithm or autonomous-vehicle benchmark. Writing, diagrams, interactions, experiments, and lesson structure were created for this track. Third-party components are attributed. Keyboard controls, visible focus, descriptive labels, muted playback, reduced-motion behavior, text explanations, and offline use support reuse.
 
