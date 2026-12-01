@@ -615,12 +615,12 @@
       </div>
       <pre class="code-card" aria-label="Ray and Cosmos generation pseudocode"><code><span class="code-accent">@ray.remote</span>(num_gpus=1)
 class CosmosActor:
-    def audition(self, seed):
+    def generate_take(self, seed):
         return cosmos.generate(seed=seed)
 
 actors = [CosmosActor.remote() for _ in range(4)]
 takes = ray.get([
-    actors[i % 4].audition.remote(seed)
+    actors[i % 4].generate_take.remote(seed)
     for i, seed in enumerate(seeds)
 ])
 winner = select(takes, rubric)</code></pre>
