@@ -43,7 +43,6 @@ Alicia Chua, Pawarit Laosunthara, and Eric Tang · Anyscale
 | **Take the lesson** | [cut-ai-edu.pages.dev](https://cut-ai-edu.pages.dev/), or [offline](#run-everything-offline) | 15–20 min | A browser |
 | **Present it** (poster, talk, class opener) | [Projector mode](https://cut-ai-edu.pages.dev/present) | 5 min | A browser; arrow keys advance |
 | **Teach it** | [Teaching page](https://cut-ai-edu.pages.dev/teaching), [teaching guide](docs/TEACHING_GUIDE.md), [worksheet](docs/LEARNER_WORKSHEET.md), [answer key](docs/ANSWER_KEY.md) | 5, 15–20, or 35–40 min | A browser; printable PDFs in [`pdf/`](pdf/) |
-| **See how reviews were addressed** | [Response to reviewers](docs/RESPONSE_TO_REVIEWERS.md) | 10 min | Nothing |
 | **Check the claims** | [Evidence page](https://cut-ai-edu.pages.dev/evidence), [reproducibility record](docs/REPRODUCIBILITY.md), [media provenance](docs/MEDIA_PROVENANCE.md) | 10 min | A browser |
 | **Experiment with the selector** | [`source/scoring.py`](source/scoring.py), [`notebooks/selector_lab.ipynb`](notebooks/selector_lab.ipynb) | 15 min | Python 3; Jupyter for the notebook. No other packages |
 | **Regenerate the videos** | [Regenerate the videos](#regenerate-the-videos) | Varies | NVIDIA GPUs with 48 GB or more, Hugging Face access |
@@ -252,7 +251,7 @@ Guardrails are on by default. A blocked sample is recorded as `guardrail_blocked
 | [`interactive/`](interactive/) | The browser lesson, projector mode, teaching page, evidence page, and compressed media |
 | [`interactive/evidence/`](interactive/evidence/) | Recorded judge prompts and responses, annotations, and the claim-to-record map |
 | [`paper/`](paper/) | Camera-ready paper in the NeurIPS 2026 template, with LaTeX source |
-| [`docs/`](docs/) | Teaching guide, worksheet, answer key, rubric, accessibility, provenance, reproducibility notes, and the response to reviewers |
+| [`docs/`](docs/) | Teaching guide, worksheet, answer key, rubric, accessibility, provenance, and reproducibility notes |
 | [`pdf/`](pdf/) | Printable teaching guide, worksheet, and answer key |
 | [`data/`](data/) | Illustrative selector annotations |
 | [`notebooks/`](notebooks/) | Selector analysis notebook |
